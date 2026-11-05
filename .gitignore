@@ -5,6 +5,10 @@
 !week10_CNC_cutting_force.ipynb
 !week10_CNC_cutting_force_완성.ipynb
 !CNC_절삭력_예측_데이터셋_개요.pdf
+!week11_linear_hybrid_comparison.ipynb
+!week11_linear_hybrid_comparison_완성.ipynb
+!doc/
+!doc/선형모델_선행연구_조사.md
 
 # 데이터·캐시는 용량 때문에 제외 (parquet 3.4GB)
 *.parquet
