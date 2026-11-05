@@ -1,0 +1,12 @@
+# 이 프로젝트 파일만 추적 (화이트리스트)
+*
+!.gitignore
+!README.md
+!week10_CNC_cutting_force.ipynb
+!week10_CNC_cutting_force_완성.ipynb
+!CNC_절삭력_예측_데이터셋_개요.pdf
+
+# 데이터·캐시는 용량 때문에 제외 (parquet 3.4GB)
+*.parquet
+*.crdownload
+cache/
