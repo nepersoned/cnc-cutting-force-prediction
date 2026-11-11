@@ -12,6 +12,7 @@ CNC 밀링 가공 중 수집한 센서 신호(스핀들·이송축 전류, 스�
 | `week11_linear_hybrid_comparison_완성.ipynb` | 11주차: 선형 모델·하이브리드 모델 비교 (실행 결과 포함) |
 | `week11_linear_hybrid_comparison.ipynb` | 같은 노트북의 출력 없는 버전. 10주차의 `cache/*_win640.parquet`가 필요 |
 | `week11b_target_feature_sets_완성.ipynb` | 11주차 (2): 타깃별 feature 구성 실험 (실행 결과 포함). 출력 없는 버전은 `_완성` 없는 파일 |
+| `week11c_automl_autogluon_flaml_완성.ipynb` | 11주차 (3): AutoGluon · FLAML 성능 비교 (실행 결과 포함). 출력 없는 버전은 `_완성` 없는 파일 |
 | `doc/선형모델_선행연구_조사.md` | 선형 모델 선택을 위한 선행 연구 조사 |
 
 ## 10주차 내용
@@ -60,10 +61,27 @@ CNC 밀링 가공 중 수집한 센서 신호(스핀들·이송축 전류, 스�
 - Fx는 주축 전류를 빼면 과소예측이 줄어듭니다(bias -9.5 → -2.9 N). 다만 선택 점수 차이는 2%로 작아서 추가 확인이 필요합니다.
 - 가속도는 모든 축에 필수이고, 음향과 Y축 전류는 기여가 없습니다. 선행조사의 축 매핑 가설(Fx = 주축 + X축 전류 등)은 성능이 나빠 기각했습니다.
 
+### AutoML 라이브러리 비교: AutoGluon vs FLAML
+
+같은 feature(센서 + 누적 Pass·시간), 같은 분할, 같은 내부 fold(학습 파일을 시간순 블록 4개로), 타깃당 180초로 비교했습니다. 탐색 지표는 RMSE입니다.
+
+| 설정 | Fx_rms | Fy_rms | Fz_rms | 평균 R² |
+|---|---|---|---|---|
+| **Ridge (기준)** | **12.1** | **4.2** | **7.4** | **0.909** |
+| FLAML (+선형: ElasticNet·LassoLars) | 12.2 | 16.1 | 13.1 | 0.475 |
+| AutoGluon (+선형: LR) | 33.6 | 14.5 | 13.3 | 0.349 |
+| FLAML (트리) | 38.0 | 16.1 | 14.0 | 0.201 |
+| AutoGluon (`best_quality`) | 42.9 | 17.6 | 12.4 | 0.078 |
+
+- 어떤 AutoML 설정도 Ridge를 넘지 못했습니다. 같은 조건에서는 FLAML이 AutoGluon보다 낫습니다.
+- AutoGluon은 bagging·stacking으로 CV RMSE가 가장 낮았지만 테스트에서는 가장 나빴습니다. 시간 예산 180초를 넘겨 222~294초를 썼고, 학습한 모델은 4~8개였습니다.
+- 선형 후보를 넣으면 FLAML이 Fx에서 LassoLars를 골라 Ridge 수준이 됩니다. Fy·Fz에서는 CV가 다시 LightGBM을 골랐지만, 테스트에서는 LassoLars가 훨씬 좋았습니다(Fy 4.7 vs 16.1 N). CV 평균이 외삽 성능을 반영하지 못한다는 위 결론과 같습니다.
+- 로컬(PyTorch 없음)에서 실행해 AutoGluon의 신경망 모델은 후보에서 빠졌습니다. Colab에서 다시 실행하면 AutoGluon 결과가 달라질 수 있습니다.
+
 ## 브랜치
 
 - `main`: 10주차 제출본 (평균 힘 타깃)
-- `JWH`: RMS 타깃 · 스핀들 전압 제외 · RandomForest 베이스라인 · 11주차 선형/하이브리드 비교 · 타깃별 feature 구성
+- `JWH`: RMS 타깃 · 스핀들 전압 제외 · RandomForest 베이스라인 · 11주차 선형/하이브리드 비교 · 타깃별 feature 구성 · AutoGluon/FLAML 비교
 
 ## 실행 방법 (Colab)
 
