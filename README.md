@@ -13,7 +13,12 @@ CNC 밀링 가공 중 수집한 센서 신호(스핀들·이송축 전류, 스�
 | `week11_linear_hybrid_comparison.ipynb` | 같은 노트북의 출력 없는 버전. 10주차의 `cache/*_win640.parquet`가 필요 |
 | `week11b_target_feature_sets_완성.ipynb` | 11주차 (2): 타깃별 feature 구성 실험 (실행 결과 포함). 출력 없는 버전은 `_완성` 없는 파일 |
 | `week11c_automl_autogluon_flaml_완성.ipynb` | 11주차 (3): AutoGluon · FLAML 성능 비교 (실행 결과 포함). 출력 없는 버전은 `_완성` 없는 파일 |
+| `week12_combined_rms_target.ipynb` | 12주차: 세 축 합산 RMS 타깃 `F_rms`로 모델 비교 (실행 결과 포함) |
 | `doc/선형모델_선행연구_조사.md` | 선형 모델 선택을 위한 선행 연구 조사 |
+
+## 타깃 (12주차부터 고정)
+
+**세 축 합산 RMS `F_rms = √(Fx_rms² + Fy_rms² + Fz_rms²)`** (0.1초 윈도우 내 합력 |F|의 RMS) 하나를 타깃으로 쓴다. 12주차 비교에서 Ridge [RAW]가 테스트 RMSE 10.5 N, R² 0.950으로 1위였다. 아래 10·11주차 내용은 축별 타깃 기준이다.
 
 ## 10주차 내용
 
@@ -81,7 +86,7 @@ CNC 밀링 가공 중 수집한 센서 신호(스핀들·이송축 전류, 스�
 ## 브랜치
 
 - `main`: 10주차 제출본 (평균 힘 타깃)
-- `JWH`: RMS 타깃 · 스핀들 전압 제외 · RandomForest 베이스라인 · 11주차 선형/하이브리드 비교 · 타깃별 feature 구성 · AutoGluon/FLAML 비교
+- `JWH`: RMS 타깃 · 스핀들 전압 제외 · RandomForest 베이스라인 · 11주차 선형/하이브리드 비교 · 타깃별 feature 구성 · AutoGluon/FLAML 비교 · 12주차 합산 RMS 타깃 고정
 
 ## 실행 방법 (Colab)
 
