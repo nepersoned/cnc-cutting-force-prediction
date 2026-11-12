@@ -18,3 +18,10 @@
 *.parquet
 *.crdownload
 cache/
+
+# 12주차: 최종 데이터 실험 스크립트와 결과 (예측 parquet·모델 폴더는 제외)
+!*.py
+!results/
+!results/*.md
+!results/*.csv
+results/ag/
