@@ -25,3 +25,11 @@ cache/
 !results/*.md
 !results/*.csv
 results/ag/
+
+# 12주차 제출물
+!week12_CNC_final_modeling.ipynb
+!week12_CNC_final_modeling_완성.ipynb
+!12주차_모델링결과요약_10팀.pdf
+!tools/
+!tools/*.py
+!results/*.png
