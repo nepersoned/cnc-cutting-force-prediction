@@ -33,3 +33,15 @@ results/ag/
 !tools/
 !tools/*.py
 !results/*.png
+
+# 13주차: Kaggle (스크립트·작은 결과만, 제출 파일·대용량 출력 제외)
+!week13_kaggle/
+!week13_kaggle/**/
+!week13_kaggle/*.md
+!week13_kaggle/scripts/*.py
+!week13_kaggle/results/*.csv
+!week13_kaggle/results/*.json
+!kaggle/
+!kaggle/*/
+!kaggle/*/*.py
+!kaggle/*/kernel-metadata.json

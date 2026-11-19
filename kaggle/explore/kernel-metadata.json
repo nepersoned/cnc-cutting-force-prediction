@@ -1,0 +1,13 @@
+{
+  "id": "nepersoned/cnc-explore",
+  "title": "cnc-explore",
+  "code_file": "explore.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "competition_sources": ["2026-big-data-modelling"],
+  "dataset_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,2 @@
+{"id": "nejinhyunged/cnc-head", "title": "cnc-head", "code_file": "head.py", "language": "python", "kernel_type": "script",
+ "is_private": true, "enable_gpu": false, "enable_internet": false, "competition_sources": ["2026-big-data-modelling"], "dataset_sources": [], "kernel_sources": []}
