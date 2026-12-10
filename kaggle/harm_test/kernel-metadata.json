@@ -1,0 +1,3 @@
+{"id": "nejinhyunged/cnc-harm-test", "title": "cnc-harm-test", "code_file": "harm_test.py", "language": "python", "kernel_type": "script",
+ "is_private": true, "enable_gpu": false, "enable_internet": false, "competition_sources": ["2026-big-data-modelling"],
+ "dataset_sources": [], "kernel_sources": []}

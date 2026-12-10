@@ -1,0 +1,3 @@
+{"id": "nejinhyunged/cnc-phase-out", "title": "cnc-phase-out", "code_file": "phase_out.py", "language": "python", "kernel_type": "script",
+ "is_private": true, "enable_gpu": false, "enable_internet": false, "competition_sources": ["2026-big-data-modelling"],
+ "dataset_sources": [], "kernel_sources": []}

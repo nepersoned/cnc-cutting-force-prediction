@@ -1,0 +1,3 @@
+{"id": "nejinhyunged/cnc-resid", "title": "cnc-resid", "code_file": "resid.py", "language": "python", "kernel_type": "script",
+ "is_private": true, "enable_gpu": true, "machine_shape": "NvidiaTeslaT4", "enable_internet": false, "competition_sources": ["2026-big-data-modelling"],
+ "dataset_sources": ["nejinhyunged/cnc-resid-in"], "kernel_sources": []}

@@ -90,3 +90,12 @@ CNC 밀링 가공 중 수집한 센서 신호(스핀들·이송축 전류, 스�
    - 데이터 셀의 `DATA_PATH`를 비워 두면 내 드라이브 전체에서 `*_merged.parquet`를 자동으로 찾습니다.
    - 특징 추출 결과는 Drive의 `cache/`에 저장되어 다시 실행할 때 바로 불러옵니다.
 3. 전체 실행에 20~25분 정도 걸립니다(AutoML 타깃당 3분).
+
+## 최종보고서 (14주차)
+
+- `report/최종보고서_10팀.pdf`: 최종보고서 (5쪽). `report/make_report_final.py`로 생성하고 `report/topdf.ps1`(Word)로 PDF 변환
+- 보고서 내용별 코드 위치
+  - 전처리·윈도우 특징·주파수 특징: `build_cache.py`, `cnc_common.py`(K-means 절삭 구간 판별), `build_derived.py`
+  - 기준 모델·AutoML·TCN: `exp_baseline.py`, `exp_svr_gate.py`, `exp_tcn.py`, `week11c_automl_autogluon_flaml_완성.ipynb`
+  - 변수 공학·잔차·앙상블·게이트·축별·SHAP·최종 H2: `exp_features.py`, `exp_ridge2.py`, `exp_residual.py`, `exp_ensemble2.py`, `exp_gate*.py`, `exp_axes.py`, `exp_one.py`, `exp_shap_*.py`, `exp_hybrid.py`, `week12_CNC_final_modeling_완성.ipynb`
+  - Kaggle: `week13_kaggle/scripts/`(수준 모델 `model_v*.py`, 물리 파형, 제출 `v3_variants*.py`·`multi_sub.py`), `kaggle/*/`(Kaggle 커널: `phys_sub` 최종 파형 제출, `resid`·`resid_cpu` 1D CNN 잔차 시도)

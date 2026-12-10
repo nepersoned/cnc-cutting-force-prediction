@@ -1,0 +1,3 @@
+{"id": "nejinhyunged/cnc-resid-cpu", "title": "cnc-resid-cpu", "code_file": "resid_cpu.py", "language": "python", "kernel_type": "script",
+ "is_private": true, "enable_gpu": false, "enable_internet": false, "competition_sources": ["2026-big-data-modelling"],
+ "dataset_sources": ["nejinhyunged/cnc-resid-in"], "kernel_sources": []}

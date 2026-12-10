@@ -45,3 +45,14 @@ results/ag/
 !kaggle/*/
 !kaggle/*/*.py
 !kaggle/*/kernel-metadata.json
+
+# 13주차 후반: 잔차 시퀀스 모델 커널 입력 데이터셋 메타
+!kaggle/*/dataset-metadata.json
+!kaggle/*/*.json
+
+# 14주차: 최종보고서
+!report/
+!report/*.py
+!report/*.ps1
+!report/*.docx
+!report/*.pdf
